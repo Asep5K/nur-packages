@@ -16,7 +16,7 @@
   # `darwinModules` and `flakeModules` names are special
   lib = import ./lib { inherit pkgs; }; # functions
   nixosModules = import ./nixos-modules; # NixOS modules
-  # homeModules = { }; # Home Manager modules
+  homeModules = import ./home-modules; # Home Manager modules
   # darwinModules = { }; # nix-darwin modules
   # flakeModules = { }; # flake-parts modules
   overlays = import ./overlays; # nixpkgs overlays
@@ -29,5 +29,7 @@
   sklauncher = pkgs.callPackage ./pkgs/sklauncher { };
 
   spotify-adblock = pkgs.callPackage ./pkgs/spotify-adblock { };
+
+  firmware-acer-aspire-e1-471 = pkgs.callPackage ./pkgs/firmware-acer-aspire-e1-471 { };
   # ...
 }
