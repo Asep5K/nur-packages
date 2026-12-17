@@ -18,7 +18,7 @@
       );
       nixosModules = import ./nixos-modules;
       overlays.default = import ./overlay.nix;
-      # homeModules = import ./home-modules;
+      homeModules = import ./home-modules;
       # darwinModules = import ./darwin-modules;
       # flakeModules = import ./flake-modules;
     };
