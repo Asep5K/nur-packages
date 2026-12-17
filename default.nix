@@ -26,8 +26,6 @@
 
   momoisay = pkgs.callPackage ./pkgs/momoisay { };
 
-  horizon-launcher = pkgs.callPackage ./pkgs/horizon-launcher { };
-
   sklauncher = pkgs.callPackage ./pkgs/sklauncher { };
   # ...
 }
