@@ -21,6 +21,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [ copyDesktopItems ];
 
+  postPatch = ''
+    substituteInPlace src/config.rs \
+      --replace-fail 'const GLOBAL_CONFIG_DIR: &str = "/etc";' \
+        'const GLOBAL_CONFIG_DIR: &str = "${placeholder "out"}/etc";'
+  '';
+
   desktopItems = [
     (makeDesktopItem {
       name = finalAttrs.pname;
@@ -28,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       genericName = "Music Player";
       icon = "spotify-client";
       tryExec = "spotify";
-      exec = "env LD_PRELOAD=${placeholder "out"}/lib/spotify-adblock.so spotify %U";
+      exec = "env LD_PRELOAD=@SO@ spotify %U";
       terminal = false;
       mimeTypes = [ "x-scheme-handler/spotify" ];
       categories = [
@@ -46,10 +52,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     install -Dm 444 config.toml $out/etc/spotify-adblock/config.toml
   '';
 
+  postFixup = ''
+    substituteInPlace $out/share/applications/spotify-adblock.desktop  --subst-var-by SO $out/lib/spotify-adblock.so
+  '';
+
   meta = {
     description = "Adblocker for Spotify";
     homepage = "https://github.com/abba23/spotify-adblock";
     changelog = "https://github.com/abba23/spotify-adblock/releases";
     license = lib.licenses.gpl3;
+    platforms = [ "x86_64-linux" ];
   };
 })
