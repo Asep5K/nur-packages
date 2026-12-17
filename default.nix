@@ -27,5 +27,7 @@
   momoisay = pkgs.callPackage ./pkgs/momoisay { };
 
   sklauncher = pkgs.callPackage ./pkgs/sklauncher { };
+
+  spotify-adblock = pkgs.callPackage ./pkgs/spotify-adblock { };
   # ...
 }
