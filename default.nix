@@ -34,5 +34,7 @@
   bitchord-desktop-revived = pkgs.callPackage ./pkgs/bitchord-desktop-revived { };
 
   doasedit = pkgs.callPackage ./pkgs/doasedit { };
+
+  mdv = pkgs.callPackage ./pkgs/mdv { };
   # ...
 }
