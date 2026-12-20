@@ -31,7 +31,8 @@
   spotify-adblock = pkgs.callPackage ./pkgs/spotify-adblock { };
 
   firmware-acer-aspire-e1-471 = pkgs.callPackage ./pkgs/firmware-acer-aspire-e1-471 { };
-
   bitchord-desktop-revived = pkgs.callPackage ./pkgs/bitchord-desktop-revived { };
+
+  doasedit = pkgs.callPackage ./pkgs/doasedit { };
   # ...
 }
