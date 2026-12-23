@@ -36,5 +36,7 @@
   doasedit = pkgs.callPackage ./pkgs/doasedit { };
 
   mdv = pkgs.callPackage ./pkgs/mdv { };
+
+  bitchord = pkgs.callPackage ./pkgs/bitchord { };
   # ...
 }
