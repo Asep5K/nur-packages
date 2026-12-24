@@ -38,5 +38,7 @@
   mdv = pkgs.callPackage ./pkgs/mdv { };
 
   bitchord = pkgs.callPackage ./pkgs/bitchord { };
+
+  ytm-rs = pkgs.callPackage ./pkgs/ytm-rs { };
   # ...
 }
