@@ -16,6 +16,7 @@
   dbus,
   alsa-lib,
   glib-networking,
+  libxkbcommon,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   preferLocalBuild = true;
@@ -58,6 +59,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix GIO_EXTRA_MODULES : "${lib.getLib glib-networking}/lib/gio/modules"
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libxkbcommon ]}"
     )
   '';
 
