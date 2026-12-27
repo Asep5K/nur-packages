@@ -41,4 +41,5 @@
 
   ytm-rs = pkgs.callPackage ./pkgs/ytm-rs { };
   # ...
+  underterm = pkgs.callPackage ./pkgs/underterm { };
 }
