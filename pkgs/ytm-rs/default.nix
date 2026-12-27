@@ -21,11 +21,11 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   preferLocalBuild = true;
   pname = "ytm-rs";
-  version = "0.5.0";
+  version = "0.5.1";
 
   src = fetchurl {
     url = "https://github.com/grapedjuice/ytm-rs/releases/download/v${finalAttrs.version}/aeri-${finalAttrs.version}-1-x86_64.pkg.tar.zst";
-    hash = "sha256-0rD3rEw9k4xJvvpfB76u3Vazf99lUqvOcl+m4GQ4pp4=";
+    hash = "sha256-2uVhwr6q1NszP+1/1qyfCDG9rJYIyejXWuLgOSp7gHA=";
   };
   dontStrip = true;
 
