@@ -21,25 +21,18 @@
   # flakeModules = { }; # flake-parts modules
   overlays = import ./overlays; # nixpkgs overlays
 
-  example-package = pkgs.callPackage ./pkgs/example-package { };
   # some-qt5-package = pkgs.libsForQt5.callPackage ./pkgs/some-qt5-package { };
 
   momoisay = pkgs.callPackage ./pkgs/momoisay { };
 
-  sklauncher = pkgs.callPackage ./pkgs/sklauncher { };
-
   spotify-adblock = pkgs.callPackage ./pkgs/spotify-adblock { };
 
   firmware-acer-aspire-e1-471 = pkgs.callPackage ./pkgs/firmware-acer-aspire-e1-471 { };
-  bitchord-desktop-revived = pkgs.callPackage ./pkgs/bitchord-desktop-revived { };
 
   doasedit = pkgs.callPackage ./pkgs/doasedit { };
 
   mdv = pkgs.callPackage ./pkgs/mdv { };
 
-  bitchord = pkgs.callPackage ./pkgs/bitchord { };
-
   ytm-rs = pkgs.callPackage ./pkgs/ytm-rs { };
   # ...
-  underterm = pkgs.callPackage ./pkgs/underterm { };
 }
