@@ -17,15 +17,16 @@
   alsa-lib,
   glib-networking,
   libxkbcommon,
+  gst_all_1,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   preferLocalBuild = true;
   pname = "ytm-rs";
-  version = "0.5.1";
+  version = "0.5.2";
 
   src = fetchurl {
-    url = "https://github.com/grapedjuice/ytm-rs/releases/download/v${finalAttrs.version}/aeri-${finalAttrs.version}-1-x86_64.pkg.tar.zst";
-    hash = "sha256-2uVhwr6q1NszP+1/1qyfCDG9rJYIyejXWuLgOSp7gHA=";
+    url = "https://github.com/grapedjuice/aeri/releases/download/v${finalAttrs.version}/aeri-${finalAttrs.version}-1-x86_64.pkg.tar.zst";
+    hash = "sha256-KWpsLipkkiNO2zyivKlLGFVbrbSPvNHjXj9Edb0PImM=";
   };
   dontStrip = true;
 
@@ -44,6 +45,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     glib
     dbus.lib
     alsa-lib
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
   ];
 
   installPhase = ''

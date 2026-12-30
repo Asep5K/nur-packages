@@ -32,7 +32,15 @@
   doasedit = pkgs.callPackage ./pkgs/doasedit { };
 
   mdv = pkgs.callPackage ./pkgs/mdv { };
-
-  ytm-rs = pkgs.callPackage ./pkgs/ytm-rs { };
   # ...
+
 }
+// (
+  let
+    ytm-rs = pkgs.callPackage ./pkgs/ytm-rs { };
+  in
+  {
+    inherit ytm-rs;
+    aeri = ytm-rs;
+  }
+)
